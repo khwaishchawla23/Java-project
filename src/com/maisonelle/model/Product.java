@@ -22,7 +22,6 @@ public class Product implements Serializable {
     private BigDecimal price;
     private BigDecimal originalPrice;
     private int stock;
-    private String imagePath;
     private double rating;
     private String brand;
     private boolean featured;
@@ -30,7 +29,7 @@ public class Product implements Serializable {
     // Full constructor
     public Product(int id, String name, String category, String description,
                    BigDecimal price, BigDecimal originalPrice, int stock,
-                   String imagePath, double rating, String brand, boolean featured) {
+                   double rating, String brand, boolean featured) {
         this.id = id;
         this.name = name;
         this.category = category;
@@ -38,7 +37,6 @@ public class Product implements Serializable {
         this.price = price != null ? price.setScale(2, RoundingMode.HALF_UP) : BigDecimal.ZERO;
         this.originalPrice = originalPrice != null ? originalPrice.setScale(2, RoundingMode.HALF_UP) : this.price;
         this.stock = Math.max(0, stock);
-        this.imagePath = imagePath;
         this.rating = rating;
         this.brand = brand;
         this.featured = featured;
@@ -46,9 +44,9 @@ public class Product implements Serializable {
 
     // Overloaded constructor without discount
     public Product(int id, String name, String category, String description,
-                   BigDecimal price, int stock, String imagePath,
+                   BigDecimal price, int stock,
                    double rating, String brand, boolean featured) {
-        this(id, name, category, description, price, price, stock, imagePath, rating, brand, featured);
+        this(id, name, category, description, price, price, stock, rating, brand, featured);
     }
 
     public boolean hasDiscount() {
@@ -103,9 +101,6 @@ public class Product implements Serializable {
 
     public int getStock() { return stock; }
     public void setStock(int stock) { this.stock = Math.max(0, stock); }
-
-    public String getImagePath() { return imagePath; }
-    public void setImagePath(String imagePath) { this.imagePath = imagePath; }
 
     public double getRating() { return rating; }
     public void setRating(double rating) { this.rating = rating; }

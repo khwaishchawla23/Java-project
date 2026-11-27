@@ -113,7 +113,7 @@ public class AdminMenu {
         int stock = input.readInt("Enter initial inventory stock: ", 0, 10000);
         boolean featured = input.readConfirmation("Mark as featured luxury pick?");
 
-        Product p = new Product(0, name, category, description, price, origPrice, stock, "", 5.0, brand, featured);
+        Product p = new Product(0, name, category, description, price, origPrice, stock, 5.0, brand, featured);
         boolean added = productManager.addProduct(p);
         if (added) {
             ConsoleFormatter.printSuccess("Product \"" + name + "\" added successfully with ID #" + p.getId() + "!");

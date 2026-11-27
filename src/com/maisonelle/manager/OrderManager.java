@@ -78,7 +78,6 @@ public class OrderManager {
                     item.getProduct().getPrice(),
                     item.getProduct().getOriginalPrice(),
                     item.getProduct().getStock(),
-                    item.getProduct().getImagePath(),
                     item.getProduct().getRating(),
                     item.getProduct().getBrand(),
                     item.getProduct().isFeatured()

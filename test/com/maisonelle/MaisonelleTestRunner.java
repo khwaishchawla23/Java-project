@@ -117,7 +117,7 @@ public class MaisonelleTestRunner {
         System.out.println("\n--- Testing Module 3: Shopping Cart Logic ---");
         Cart cart = new Cart();
         Product p = new Product(999, "Silk Scarf", "Accessories", "Desc",
-                new BigDecimal("1500.00"), 5, "placeholder.jpg", 4.8, "Maisonelle", true);
+                new BigDecimal("1500.00"), 5, 4.8, "Maisonelle", true);
 
         assertTrue(cart.isEmpty(), "Cart is initially empty");
         boolean added = cart.addItem(p, 2);
@@ -193,7 +193,7 @@ public class MaisonelleTestRunner {
 
         Cart cart = new Cart();
         Product item = new Product(888, "Cashmere Cardigan", "Fashion", "Desc",
-                new BigDecimal("2000.00"), 10, "placeholder.jpg", 4.9, "Maisonelle", true);
+                new BigDecimal("2000.00"), 10, 4.9, "Maisonelle", true);
         cart.addItem(item, 1);
 
         // WELCOME10 coupon (10% off on >= 1000)
@@ -267,7 +267,7 @@ public class MaisonelleTestRunner {
         ProductManager pm = new ProductManager(dm);
 
         Product newP = new Product(0, "Aura Linen Throw", "Home & Living", "Warm textured throw",
-                new BigDecimal("2499.00"), 15, "bedsheet.jpg", 4.7, "Maisonelle", true);
+                new BigDecimal("2499.00"), 15, 4.7, "Maisonelle", true);
 
         boolean added = pm.addProduct(newP);
         assertTrue(added, "Admin added new product");
